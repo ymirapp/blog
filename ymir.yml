@@ -11,9 +11,9 @@ environments:
         - web/app/themes/twentytwentyone-ymir
     cdn:
       process_images: true
+    deployment: image
     domain: blog.ymirapp.com
     gateway: false
-    php: 8.4
   staging:
     cdn:
       caching: assets
