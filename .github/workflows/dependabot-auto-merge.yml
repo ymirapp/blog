@@ -1,45 +1,27 @@
 name: Dependabot auto-merge
 
-on: pull_request_target
+on: pull_request
 
 permissions:
   contents: read
 
 jobs:
-  dependabot:
+  merge:
+    name: Merge and deploy
     runs-on: ubuntu-latest
-    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}
+    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]' }}
     permissions:
-      pull-requests: write
+      actions: write
       contents: write
+      pull-requests: write
     steps:
-      - name: Dependabot metadata
-        id: dependabot-metadata
-        uses: dependabot/fetch-metadata@v1.1.1
-        with:
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
-      - name: Enable auto-merge for Dependabot PRs
-        run: gh pr merge --auto --rebase "$PR_URL"
+      - name: Merge pull request
+        run: gh pr merge --rebase "$PR_URL"
         env:
-          PR_URL: ${{github.event.pull_request.html_url}}
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-  deploy:
-    name: Deploy
-    needs: dependabot
-    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          persist-credentials: false
-      - name: Setup PHP
-        uses: shivammathur/setup-php@2.9.0
-        with:
-          php-version: '8.0'
-      - name: Install Ymir CLI
-        run: composer global require ymirapp/cli
-      - name: Deploy to production
-        run: ymir deploy production
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ github.token }}
+      # Merges made with GITHUB_TOKEN don't trigger push workflows, so start the deploy directly.
+      - name: Deploy main
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
         env:
-          YMIR_API_TOKEN: ${{ secrets.YMIR_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
