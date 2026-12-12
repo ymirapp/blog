@@ -17,7 +17,7 @@
         <h3><?php esc_html_e('Legal', 'ymir'); ?></h3>
         <a href="<?php echo esc_url(YMIR_BLOG_MAIN_SITE_URL.'/terms'); ?>"><?php esc_html_e('Terms of Service', 'ymir'); ?></a>
     </div>
-    <div class="site-footer-column">
+    <div class="site-footer-column site-footer-company">
         <h3><?php esc_html_e('Company', 'ymir'); ?></h3>
         <a href="<?php echo esc_url(YMIR_BLOG_MAIN_SITE_URL.'/about'); ?>"><?php esc_html_e('About', 'ymir'); ?></a>
         <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Blog', 'ymir'); ?></a>

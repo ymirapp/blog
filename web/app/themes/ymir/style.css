@@ -1257,7 +1257,7 @@ hr {
     }
 
     .site-footer {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .site-footer-brand {
@@ -1294,6 +1294,17 @@ hr {
 
     .blog-topics a {
         padding-inline: 12px;
+    }
+}
+
+@media (width < 40rem) {
+    .site-footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-footer-company {
+        grid-column: 2;
+        grid-row: 2 / span 2;
     }
 }
 
