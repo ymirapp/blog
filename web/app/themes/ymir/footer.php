@@ -10,6 +10,7 @@
         <h3><?php esc_html_e('Product', 'ymir'); ?></h3>
         <a href="<?php echo esc_url(YMIR_BLOG_MAIN_SITE_URL.'/case-studies'); ?>"><?php esc_html_e('Case Studies', 'ymir'); ?></a>
         <a href="<?php echo esc_url(YMIR_BLOG_MAIN_SITE_URL.'/agencies'); ?>"><?php esc_html_e('For Agencies', 'ymir'); ?></a>
+        <a href="<?php echo esc_url(YMIR_BLOG_MAIN_SITE_URL.'/vector'); ?>"><?php esc_html_e('For Hosting Companies', 'ymir'); ?></a>
         <a href="https://docs.ymirapp.com/"><?php esc_html_e('Documentation', 'ymir'); ?></a>
     </div>
     <div class="site-footer-column">
@@ -20,6 +21,7 @@
         <h3><?php esc_html_e('Company', 'ymir'); ?></h3>
         <a href="<?php echo esc_url(YMIR_BLOG_MAIN_SITE_URL.'/about'); ?>"><?php esc_html_e('About', 'ymir'); ?></a>
         <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Blog', 'ymir'); ?></a>
+        <a href="<?php echo esc_url(YMIR_BLOG_MAIN_SITE_URL.'/business-continuity'); ?>"><?php esc_html_e('Business Continuity', 'ymir'); ?></a>
         <a href="<?php echo esc_url(YMIR_BLOG_MAIN_SITE_URL.'/changelog'); ?>"><?php esc_html_e('Changelog', 'ymir'); ?></a>
         <a href="<?php echo esc_url(YMIR_BLOG_MAIN_SITE_URL.'/reports'); ?>"><?php esc_html_e('Reports', 'ymir'); ?></a>
     </div>
