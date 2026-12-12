@@ -601,12 +601,12 @@ hr {
     line-height: normal;
     letter-spacing: 0.14em;
     writing-mode: vertical-rl;
-    color: #60756b;
+    color: var(--color-label);
 }
 
 .section-index-dark {
     border-color: var(--color-line);
-    color: #82948b;
+    color: var(--color-copy-inverse);
 }
 
 .section-index b {
