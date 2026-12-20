@@ -3,6 +3,9 @@
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php if ('production' === WP_ENV && !is_preview() && !is_customize_preview()) : ?>
+        <script src="https://cdn.usefathom.com/script.js" data-site="FSUWLZDS" data-included-domains="blog.ymirapp.com" defer></script>
+    <?php endif; ?>
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
